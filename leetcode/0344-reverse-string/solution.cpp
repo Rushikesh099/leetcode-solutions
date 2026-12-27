@@ -1,13 +1,19 @@
 class Solution {
 public:
     void reverseString(vector<char>& s) {
-        int i=0;
-        int j=s.size()-1;
-        while(i<j)
+        stack<char> st;
+        int n=s.size();
+        for(int i=0;i<n;i++)
         {
-            swap(s[i],s[j]);
+            st.push(s[i]);
+        }
+        int i=0;
+        while(!st.empty())
+        {
+            char c=st.top();
+            s[i]=c;
+            st.pop();
             i++;
-            j--;
         }
     }
 };
