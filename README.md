@@ -1,6 +1,6 @@
 # LeetCode Solutions
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-50-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-0-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-0-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-0-ff375f?style=for-the-badge)
+![Total Solved](https://shields.io/Total%20Solved-50-blue?style=for-the-badge) ![Easy](https://shields.io/Easy-0-00b8a3?style=for-the-badge) ![Medium](https://shields.io/Medium-0-ffc01e?style=for-the-badge) ![Hard](https://shields.io/Hard-0-ff375f?style=for-the-badge)
 
 ## Problems by Topic
 
