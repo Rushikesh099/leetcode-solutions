@@ -40,7 +40,7 @@ jobs:
 
           # 1. Load metadata from public GitHub dataset
           for branch in ["master", "main"]:
-              ds_url = "https://" + f"https://githubusercontent.com{branch}/merged_problems.json"
+              ds_url = f"https://githubusercontent.com{branch}/merged_problems.json"
               try:
                   req = urllib.request.Request(ds_url, headers={"User-Agent": "Mozilla/5.0"})
                   with urllib.request.urlopen(req, timeout=15) as resp:
@@ -61,8 +61,8 @@ jobs:
 
           # 2. Fallback to LeetCode GraphQL for newer problems
           def fetch_graphql(slug):
-              gql_url = "https://" + "https://leetcode.com"
-              ref_url = "https://" + f"https://leetcode.com{slug}/"
+              gql_url = "https://leetcode.com"
+              ref_url = f"https://leetcode.com{slug}/"
               query = {
                   "query": "query q($s: String!) { question(titleSlug: $s) { difficulty topicTags { name } } }",
                   "variables": {"s": slug}
@@ -109,7 +109,7 @@ jobs:
                   for tag in tags:
                       topics[tag].append((folder, difficulty, link))
 
-          badge_base = "https://" + "img.shields.io/badge"
+          badge_base = "https://shields.io"
           with open("README.md", "w", encoding="utf-8") as out:
               out.write("# LeetCode Solutions\n\n")
               out.write(
