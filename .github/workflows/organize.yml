@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import os, re, json, urllib.request
+          from urllib.parse import urlunparse
           from collections import defaultdict
 
           base_dir = "leetcode"
@@ -40,7 +41,7 @@ jobs:
 
           # 1. Load metadata from public GitHub dataset
           for branch in ["master", "main"]:
-              ds_url = f"https://githubusercontent.com{branch}/merged_problems.json"
+              ds_url = urlunparse(("https", "https://githubusercontent.com", f"/neenza/leetcode-problems/{branch}/merged_problems.json", "", "", ""))
               try:
                   req = urllib.request.Request(ds_url, headers={"User-Agent": "Mozilla/5.0"})
                   with urllib.request.urlopen(req, timeout=15) as resp:
@@ -61,8 +62,8 @@ jobs:
 
           # 2. Fallback to LeetCode GraphQL for newer problems
           def fetch_graphql(slug):
-              gql_url = "https://leetcode.com"
-              ref_url = f"https://leetcode.com{slug}/"
+              gql_url = urlunparse(("https", "leetcode.com", "/graphql", "", "", ""))
+              ref_url = urlunparse(("https", "leetcode.com", f"/problems/{slug}/", "", "", ""))
               query = {
                   "query": "query q($s: String!) { question(titleSlug: $s) { difficulty topicTags { name } } }",
                   "variables": {"s": slug}
@@ -109,14 +110,18 @@ jobs:
                   for tag in tags:
                       topics[tag].append((folder, difficulty, link))
 
-          badge_base = "https://shields.io"
+          b_total = urlunparse(("https", "img.shields.io", f"/badge/Total%20Solved-{total_solved}-blue", "", "style=for-the-badge", ""))
+          b_easy = urlunparse(("https", "img.shields.io", f"/badge/Easy-{diff_counts['Easy']}-00b8a3", "", "style=for-the-badge", ""))
+          b_med = urlunparse(("https", "img.shields.io", f"/badge/Medium-{diff_counts['Medium']}-ffc01e", "", "style=for-the-badge", ""))
+          b_hard = urlunparse(("https", "img.shields.io", f"/badge/Hard-{diff_counts['Hard']}-ff375f", "", "style=for-the-badge", ""))
+
           with open("README.md", "w", encoding="utf-8") as out:
               out.write("# LeetCode Solutions\n\n")
               out.write(
-                  f"![Total Solved]({badge_base}/Total%20Solved-{total_solved}-blue?style=for-the-badge) "
-                  f"![Easy]({badge_base}/Easy-{diff_counts['Easy']}-00b8a3?style=for-the-badge) "
-                  f"![Medium]({badge_base}/Medium-{diff_counts['Medium']}-ffc01e?style=for-the-badge) "
-                  f"![Hard]({badge_base}/Hard-{diff_counts['Hard']}-ff375f?style=for-the-badge)\n\n"
+                  f"![Total Solved]({b_total}) "
+                  f"![Easy]({b_easy}) "
+                  f"![Medium]({b_med}) "
+                  f"![Hard]({b_hard})\n\n"
               )
               out.write("## Problems by Topic\n\n")
               for tag in sorted(topics.keys()):
@@ -132,7 +137,7 @@ jobs:
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add README.md leetcode/
           git diff --cached --quiet || git commit -m "Update README with collapsible topics and badges"
           git push
