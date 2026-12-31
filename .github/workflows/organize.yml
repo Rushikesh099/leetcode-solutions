@@ -27,61 +27,62 @@ jobs:
           done
 
       - name: Generate Topic-Grouped README.md
-        env:
-          CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
-          SESSION_COOKIE: ${{ secrets.LEETCODE_SESSION }}
         run: |
           python3 - << 'EOF'
-          import os, re, json, time, urllib.request
+          import os, re, json, urllib.request
           from collections import defaultdict
 
           base_dir = "leetcode"
           topics = defaultdict(list)
           total_solved = 0
+          meta_map = {}
 
-          csrf = os.environ.get("CSRF_TOKEN", "")
-          session = os.environ.get("SESSION_COOKIE", "")
+          # 1. Load metadata from public GitHub dataset (avoids Cloudflare 403 blocks)
+          for branch in ["master", "main"]:
+              ds_url = "https://" + "https://githubusercontent.com" + f"/neenza/leetcode-problems/{branch}/merged_problems.json"
+              try:
+                  req = urllib.request.Request(ds_url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      raw = json.loads(resp.read().decode("utf-8"))
+                      items = raw.get("questions", raw) if isinstance(raw, dict) else raw
+                      for item in items:
+                          s = item.get("problem_slug") or item.get("titleSlug")
+                          if s:
+                              diff = item.get("difficulty", "-")
+                              tags = item.get("topics") or item.get("topicTags") or []
+                              if tags and isinstance(tags[0], dict):
+                                  tags = [t.get("name") for t in tags if t.get("name")]
+                              meta_map[s] = (diff, tags)
+                  if meta_map:
+                      break
+              except Exception:
+                  continue
 
-          def fetch_metadata(slug):
-              url = "https://leetcode.com"
+          # 2. Fallback to LeetCode GraphQL for any newer problems
+          def fetch_graphql(slug):
+              gql_url = "https://" + "leetcode.com" + "/graphql"
+              ref_url = "https://" + "leetcode.com" + f"/problems/{slug}/"
               query = {
-                  "query": """
-                  query questionData($titleSlug: String!) {
-                    question(titleSlug: $titleSlug) {
-                      difficulty
-                      topicTags {
-                        name
-                      }
-                    }
-                  }
-                  """,
-                  "variables": {"titleSlug": slug}
+                  "query": "query q($s: String!) { question(titleSlug: $s) { difficulty topicTags { name } } }",
+                  "variables": {"s": slug}
               }
-              headers = {
-                  "Content-Type": "application/json",
-                  "Referer": f"https://leetcode.com{slug}/",
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-              }
-              if csrf and session:
-                  headers["x-csrftoken"] = csrf
-                  headers["Cookie"] = f"csrftoken={csrf}; LEETCODE_SESSION={session}"
-
               req = urllib.request.Request(
-                  url,
+                  gql_url,
                   data=json.dumps(query).encode("utf-8"),
-                  headers=headers
+                  headers={
+                      "Content-Type": "application/json",
+                      "Referer": ref_url,
+                      "User-Agent": "Mozilla/5.0"
+                  }
               )
               try:
                   with urllib.request.urlopen(req, timeout=10) as resp:
-                      data = json.loads(resp.read().decode("utf-8"))
-                      q = data.get("data", {}).get("question")
+                      q = json.loads(resp.read().decode("utf-8")).get("data", {}).get("question")
                       if q:
-                          diff = q.get("difficulty", "-")
-                          tags = [t["name"] for t in q.get("topicTags", [])]
-                          return diff, tags or ["Uncategorized"]
-              except Exception as e:
-                  print(f"Failed for {slug}: {e}")
-              return "-", ["Uncategorized"]
+                          return q.get("difficulty", "-"), [t["name"] for t in q.get("topicTags", [])]
+              except Exception:
+                  pass
+              return "-", []
 
           if os.path.exists(base_dir):
               for folder in sorted(os.listdir(base_dir)):
@@ -91,13 +92,18 @@ jobs:
 
                   total_solved += 1
                   slug = re.sub(r'^\d+-', '', folder)
-                  difficulty, tags = fetch_metadata(slug)
-                  link = f"./{base_dir}/{folder}"
 
+                  if slug in meta_map:
+                      difficulty, tags = meta_map[slug]
+                  else:
+                      difficulty, tags = fetch_graphql(slug)
+
+                  if not tags:
+                      tags = ["Uncategorized"]
+
+                  link = f"./{base_dir}/{folder}"
                   for tag in tags:
                       topics[tag].append((folder, difficulty, link))
-
-                  time.sleep(0.15)
 
           with open("README.md", "w", encoding="utf-8") as out:
               out.write("# leetcode-solutions\n\n")
@@ -115,7 +121,7 @@ jobs:
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@"+"https://github.com"
           git add README.md leetcode/
           git diff --cached --quiet || git commit -m "Update leetcode folder and topic README"
           git push
