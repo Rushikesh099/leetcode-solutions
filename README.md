@@ -1,56 +1,61 @@
-# LeetCode Solutions
+# leetcode-solutions
 
 **Total Solved:** 50
 
-| # | Problem | Difficulty | Solution |
-| :--- | :--- | :--- | :--- |
-| 1 | 0001-two-sum | - | [Code](./leetcode/0001-two-sum/solution.cpp) |
-| 2 | 0003-longest-substring-without-repeating-characters | - | [Code](./leetcode/0003-longest-substring-without-repeating-characters/solution.cpp) |
-| 3 | 0011-container-with-most-water | - | [Code](./leetcode/0011-container-with-most-water/solution.cpp) |
-| 4 | 0015-3sum | - | [Code](./leetcode/0015-3sum/solution.cpp) |
-| 5 | 0016-3sum-closest | - | [Code](./leetcode/0016-3sum-closest/solution.cpp) |
-| 6 | 0018-4sum | - | [Code](./leetcode/0018-4sum/solution.cpp) |
-| 7 | 0020-valid-parentheses | - | [Code](./leetcode/0020-valid-parentheses/solution.cpp) |
-| 8 | 0026-remove-duplicates-from-sorted-array | - | [Code](./leetcode/0026-remove-duplicates-from-sorted-array/solution.cpp) |
-| 9 | 0053-maximum-subarray | - | [Code](./leetcode/0053-maximum-subarray/solution.cpp) |
-| 10 | 0056-merge-intervals | - | [Code](./leetcode/0056-merge-intervals/solution.cpp) |
-| 11 | 0057-insert-interval | - | [Code](./leetcode/0057-insert-interval/solution.cpp) |
-| 12 | 0075-sort-colors | - | [Code](./leetcode/0075-sort-colors/solution.cpp) |
-| 13 | 0076-minimum-window-substring | - | [Code](./leetcode/0076-minimum-window-substring/solution.cpp) |
-| 14 | 0092-reverse-linked-list-ii | - | [Code](./leetcode/0092-reverse-linked-list-ii/solution.cpp) |
-| 15 | 0125-valid-palindrome | - | [Code](./leetcode/0125-valid-palindrome/solution.cpp) |
-| 16 | 0141-linked-list-cycle | - | [Code](./leetcode/0141-linked-list-cycle/solution.cpp) |
-| 17 | 0142-linked-list-cycle-ii | - | [Code](./leetcode/0142-linked-list-cycle-ii/solution.cpp) |
-| 18 | 0152-maximum-product-subarray | - | [Code](./leetcode/0152-maximum-product-subarray/solution.cpp) |
-| 19 | 0202-happy-number | - | [Code](./leetcode/0202-happy-number/solution.cpp) |
-| 20 | 0206-reverse-linked-list | - | [Code](./leetcode/0206-reverse-linked-list/solution.cpp) |
-| 21 | 0209-minimum-size-subarray-sum | - | [Code](./leetcode/0209-minimum-size-subarray-sum/solution.cpp) |
-| 22 | 0283-move-zeroes | - | [Code](./leetcode/0283-move-zeroes/solution.cpp) |
-| 23 | 0287-find-the-duplicate-number | - | [Code](./leetcode/0287-find-the-duplicate-number/solution.cpp) |
-| 24 | 0344-reverse-string | - | [Code](./leetcode/0344-reverse-string/solution.cpp) |
-| 25 | 0383-ransom-note | - | [Code](./leetcode/0383-ransom-note/solution.cpp) |
-| 26 | 0387-first-unique-character-in-a-string | - | [Code](./leetcode/0387-first-unique-character-in-a-string/solution.cpp) |
-| 27 | 0409-longest-palindrome | - | [Code](./leetcode/0409-longest-palindrome/solution.cpp) |
-| 28 | 0424-longest-repeating-character-replacement | - | [Code](./leetcode/0424-longest-repeating-character-replacement/solution.cpp) |
-| 29 | 0438-find-all-anagrams-in-a-string | - | [Code](./leetcode/0438-find-all-anagrams-in-a-string/solution.cpp) |
-| 30 | 0503-next-greater-element-ii | - | [Code](./leetcode/0503-next-greater-element-ii/solution.cpp) |
-| 31 | 0525-contiguous-array | - | [Code](./leetcode/0525-contiguous-array/solution.cpp) |
-| 32 | 0560-subarray-sum-equals-k | - | [Code](./leetcode/0560-subarray-sum-equals-k/solution.cpp) |
-| 33 | 0567-permutation-in-string | - | [Code](./leetcode/0567-permutation-in-string/solution.cpp) |
-| 34 | 0713-subarray-product-less-than-k | - | [Code](./leetcode/0713-subarray-product-less-than-k/solution.cpp) |
-| 35 | 0724-find-pivot-index | - | [Code](./leetcode/0724-find-pivot-index/solution.cpp) |
-| 36 | 0739-daily-temperatures | - | [Code](./leetcode/0739-daily-temperatures/solution.cpp) |
-| 37 | 0908-middle-of-the-linked-list | - | [Code](./leetcode/0908-middle-of-the-linked-list/solution.cpp) |
-| 38 | 0940-fruit-into-baskets | - | [Code](./leetcode/0940-fruit-into-baskets/solution.cpp) |
-| 39 | 0954-maximum-sum-circular-subarray | - | [Code](./leetcode/0954-maximum-sum-circular-subarray/solution.cpp) |
-| 40 | 0966-binary-subarrays-with-sum | - | [Code](./leetcode/0966-binary-subarrays-with-sum/solution.cpp) |
-| 41 | 1016-subarray-sums-divisible-by-k | - | [Code](./leetcode/1016-subarray-sums-divisible-by-k/solution.cpp) |
-| 42 | 1019-squares-of-a-sorted-array | - | [Code](./leetcode/1019-squares-of-a-sorted-array/solution.cpp) |
-| 43 | 1028-interval-list-intersections | - | [Code](./leetcode/1028-interval-list-intersections/solution.cpp) |
-| 44 | 1046-max-consecutive-ones-iii | - | [Code](./leetcode/1046-max-consecutive-ones-iii/solution.cpp) |
-| 45 | 1128-remove-all-adjacent-duplicates-in-string | - | [Code](./leetcode/1128-remove-all-adjacent-duplicates-in-string/solution.cpp) |
-| 46 | 1297-maximum-number-of-balloons | - | [Code](./leetcode/1297-maximum-number-of-balloons/solution.cpp) |
-| 47 | 1320-remove-all-adjacent-duplicates-in-string-ii | - | [Code](./leetcode/1320-remove-all-adjacent-duplicates-in-string-ii/solution.cpp) |
-| 48 | 1580-shuffle-the-array | - | [Code](./leetcode/1580-shuffle-the-array/solution.cpp) |
-| 49 | 1849-maximum-absolute-sum-of-any-subarray | - | [Code](./leetcode/1849-maximum-absolute-sum-of-any-subarray/solution.cpp) |
-| 50 | 2058-concatenation-of-array | - | [Code](./leetcode/2058-concatenation-of-array/solution.cpp) |
+## LeetCode Topics
+
+### Uncategorized
+
+| Problem Name | Difficulty |
+| :--- | :--- |
+| [0001-two-sum](./leetcode/0001-two-sum) | - |
+| [0003-longest-substring-without-repeating-characters](./leetcode/0003-longest-substring-without-repeating-characters) | - |
+| [0011-container-with-most-water](./leetcode/0011-container-with-most-water) | - |
+| [0015-3sum](./leetcode/0015-3sum) | - |
+| [0016-3sum-closest](./leetcode/0016-3sum-closest) | - |
+| [0018-4sum](./leetcode/0018-4sum) | - |
+| [0020-valid-parentheses](./leetcode/0020-valid-parentheses) | - |
+| [0026-remove-duplicates-from-sorted-array](./leetcode/0026-remove-duplicates-from-sorted-array) | - |
+| [0053-maximum-subarray](./leetcode/0053-maximum-subarray) | - |
+| [0056-merge-intervals](./leetcode/0056-merge-intervals) | - |
+| [0057-insert-interval](./leetcode/0057-insert-interval) | - |
+| [0075-sort-colors](./leetcode/0075-sort-colors) | - |
+| [0076-minimum-window-substring](./leetcode/0076-minimum-window-substring) | - |
+| [0092-reverse-linked-list-ii](./leetcode/0092-reverse-linked-list-ii) | - |
+| [0125-valid-palindrome](./leetcode/0125-valid-palindrome) | - |
+| [0141-linked-list-cycle](./leetcode/0141-linked-list-cycle) | - |
+| [0142-linked-list-cycle-ii](./leetcode/0142-linked-list-cycle-ii) | - |
+| [0152-maximum-product-subarray](./leetcode/0152-maximum-product-subarray) | - |
+| [0202-happy-number](./leetcode/0202-happy-number) | - |
+| [0206-reverse-linked-list](./leetcode/0206-reverse-linked-list) | - |
+| [0209-minimum-size-subarray-sum](./leetcode/0209-minimum-size-subarray-sum) | - |
+| [0283-move-zeroes](./leetcode/0283-move-zeroes) | - |
+| [0287-find-the-duplicate-number](./leetcode/0287-find-the-duplicate-number) | - |
+| [0344-reverse-string](./leetcode/0344-reverse-string) | - |
+| [0383-ransom-note](./leetcode/0383-ransom-note) | - |
+| [0387-first-unique-character-in-a-string](./leetcode/0387-first-unique-character-in-a-string) | - |
+| [0409-longest-palindrome](./leetcode/0409-longest-palindrome) | - |
+| [0424-longest-repeating-character-replacement](./leetcode/0424-longest-repeating-character-replacement) | - |
+| [0438-find-all-anagrams-in-a-string](./leetcode/0438-find-all-anagrams-in-a-string) | - |
+| [0503-next-greater-element-ii](./leetcode/0503-next-greater-element-ii) | - |
+| [0525-contiguous-array](./leetcode/0525-contiguous-array) | - |
+| [0560-subarray-sum-equals-k](./leetcode/0560-subarray-sum-equals-k) | - |
+| [0567-permutation-in-string](./leetcode/0567-permutation-in-string) | - |
+| [0713-subarray-product-less-than-k](./leetcode/0713-subarray-product-less-than-k) | - |
+| [0724-find-pivot-index](./leetcode/0724-find-pivot-index) | - |
+| [0739-daily-temperatures](./leetcode/0739-daily-temperatures) | - |
+| [0908-middle-of-the-linked-list](./leetcode/0908-middle-of-the-linked-list) | - |
+| [0940-fruit-into-baskets](./leetcode/0940-fruit-into-baskets) | - |
+| [0954-maximum-sum-circular-subarray](./leetcode/0954-maximum-sum-circular-subarray) | - |
+| [0966-binary-subarrays-with-sum](./leetcode/0966-binary-subarrays-with-sum) | - |
+| [1016-subarray-sums-divisible-by-k](./leetcode/1016-subarray-sums-divisible-by-k) | - |
+| [1019-squares-of-a-sorted-array](./leetcode/1019-squares-of-a-sorted-array) | - |
+| [1028-interval-list-intersections](./leetcode/1028-interval-list-intersections) | - |
+| [1046-max-consecutive-ones-iii](./leetcode/1046-max-consecutive-ones-iii) | - |
+| [1128-remove-all-adjacent-duplicates-in-string](./leetcode/1128-remove-all-adjacent-duplicates-in-string) | - |
+| [1297-maximum-number-of-balloons](./leetcode/1297-maximum-number-of-balloons) | - |
+| [1320-remove-all-adjacent-duplicates-in-string-ii](./leetcode/1320-remove-all-adjacent-duplicates-in-string-ii) | - |
+| [1580-shuffle-the-array](./leetcode/1580-shuffle-the-array) | - |
+| [1849-maximum-absolute-sum-of-any-subarray](./leetcode/1849-maximum-absolute-sum-of-any-subarray) | - |
+| [2058-concatenation-of-array](./leetcode/2058-concatenation-of-array) | - |
+
