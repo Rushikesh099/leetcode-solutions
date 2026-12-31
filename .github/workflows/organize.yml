@@ -1,0 +1,30 @@
+name: Move New Solutions to LeetCode Folder
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'leetcode/**'
+      - '.github/**'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+jobs:
+  move-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move problem folders into leetcode/
+        run: |
+          mkdir -p leetcode
+          for dir in [0-9][0-9][0-9][0-9]-*/; do
+            if [ -d "$dir" ]; then
+              rm -rf "leetcode/$dir"
+              git mv "$dir" leetcode/
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git diff --cached --quiet || git commit -m "Move new solution to leetcode folder"
+          git push
