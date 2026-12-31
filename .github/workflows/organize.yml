@@ -26,13 +26,50 @@ jobs:
             fi
           done
 
-      - name: Generate README.md from leetcode/ folder
+      - name: Generate Topic-Grouped README.md
         run: |
           python3 - << 'EOF'
-          import os, re
+          import os, re, json, time, urllib.request
+          from collections import defaultdict
 
           base_dir = "leetcode"
-          problems = []
+          topics = defaultdict(list)
+          total_solved = 0
+
+          def fetch_metadata(slug):
+              url = "https://leetcode.com"
+              query = {
+                  "query": """
+                  query questionData($titleSlug: String!) {
+                    question(titleSlug: $titleSlug) {
+                      difficulty
+                      topicTags {
+                        name
+                      }
+                    }
+                  }
+                  """,
+                  "variables": {"titleSlug": slug}
+              }
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(query).encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/json",
+                      "User-Agent": "Mozilla/5.0"
+                  }
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      q = data.get("data", {}).get("question")
+                      if q:
+                          diff = q.get("difficulty", "-")
+                          tags = [t["name"] for t in q.get("topicTags", [])]
+                          return diff, tags or ["Uncategorized"]
+              except Exception:
+                  pass
+              return "-", ["Uncategorized"]
 
           if os.path.exists(base_dir):
               for folder in sorted(os.listdir(base_dir)):
@@ -40,32 +77,27 @@ jobs:
                   if not os.path.isdir(folder_path):
                       continue
 
-                  code_files = [f for f in os.listdir(folder_path) if not f.endswith(".md")]
-                  code_file = code_files[0] if code_files else ""
+                  total_solved += 1
+                  slug = re.sub(r'^\d+-', '', folder)
+                  difficulty, tags = fetch_metadata(slug)
+                  link = f"./{base_dir}/{folder}"
 
-                  title = folder
-                  difficulty = "-"
-                  readme_path = os.path.join(folder_path, "README.md")
-                  if os.path.exists(readme_path):
-                      with open(readme_path, "r", encoding="utf-8", errors="ignore") as f:
-                          content = f.read()
-                          h_match = re.search(r'<h[12]><a[^>]*>(.*?)</a></h[12]>', content)
-                          if h_match:
-                              title = h_match.group(1)
-                          d_match = re.search(r'<h3[^>]*>(Easy|Medium|Hard)</h3>', content, re.I)
-                          if d_match:
-                              difficulty = d_match.group(1).capitalize()
+                  for tag in tags:
+                      topics[tag].append((folder, difficulty, link))
 
-                  link = f"./{base_dir}/{folder}/{code_file}" if code_file else f"./{base_dir}/{folder}"
-                  problems.append((title, difficulty, link))
+                  time.sleep(0.15)
 
           with open("README.md", "w", encoding="utf-8") as out:
-              out.write("# LeetCode Solutions\n\n")
-              out.write(f"**Total Solved:** {len(problems)}\n\n")
-              out.write("| # | Problem | Difficulty | Solution |\n")
-              out.write("| :--- | :--- | :--- | :--- |\n")
-              for idx, (title, diff, link) in enumerate(problems, 1):
-                  out.write(f"| {idx} | {title} | {diff} | [Code]({link}) |\n")
+              out.write("# leetcode-solutions\n\n")
+              out.write(f"**Total Solved:** {total_solved}\n\n")
+              out.write("## LeetCode Topics\n\n")
+              for tag in sorted(topics.keys()):
+                  out.write(f"### {tag}\n\n")
+                  out.write("| Problem Name | Difficulty |\n")
+                  out.write("| :--- | :--- |\n")
+                  for name, diff, link in topics[tag]:
+                      out.write(f"| [{name}]({link}) | {diff} |\n")
+                  out.write("\n")
           EOF
 
       - name: Commit and push changes
@@ -73,5 +105,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add README.md leetcode/
-          git diff --cached --quiet || git commit -m "Update leetcode folder and README"
+          git diff --cached --quiet || git commit -m "Update leetcode folder and topic README"
           git push
