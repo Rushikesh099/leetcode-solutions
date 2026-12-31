@@ -27,6 +27,9 @@ jobs:
           done
 
       - name: Generate Topic-Grouped README.md
+        env:
+          CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          SESSION_COOKIE: ${{ secrets.LEETCODE_SESSION }}
         run: |
           python3 - << 'EOF'
           import os, re, json, time, urllib.request
@@ -35,6 +38,9 @@ jobs:
           base_dir = "leetcode"
           topics = defaultdict(list)
           total_solved = 0
+
+          csrf = os.environ.get("CSRF_TOKEN", "")
+          session = os.environ.get("SESSION_COOKIE", "")
 
           def fetch_metadata(slug):
               url = "https://leetcode.com"
@@ -51,14 +57,19 @@ jobs:
                   """,
                   "variables": {"titleSlug": slug}
               }
+              headers = {
+                  "Content-Type": "application/json",
+                  "Referer": f"https://leetcode.com{slug}/",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+              }
+              if csrf and session:
+                  headers["x-csrftoken"] = csrf
+                  headers["Cookie"] = f"csrftoken={csrf}; LEETCODE_SESSION={session}"
+
               req = urllib.request.Request(
                   url,
                   data=json.dumps(query).encode("utf-8"),
-                  headers={
-                      "Content-Type": "application/json",
-                      "Referer": "https://leetcode.com",
-                      "User-Agent": "Mozilla/5.0"
-                  }
+                  headers=headers
               )
               try:
                   with urllib.request.urlopen(req, timeout=10) as resp:
@@ -68,8 +79,8 @@ jobs:
                           diff = q.get("difficulty", "-")
                           tags = [t["name"] for t in q.get("topicTags", [])]
                           return diff, tags or ["Uncategorized"]
-              except Exception:
-                  pass
+              except Exception as e:
+                  print(f"Failed for {slug}: {e}")
               return "-", ["Uncategorized"]
 
           if os.path.exists(base_dir):
