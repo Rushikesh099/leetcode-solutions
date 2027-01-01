@@ -20,6 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Wait for LeetHub secondary commit & sync
+        run: |
+          sleep 4
+          git pull --rebase origin main
+
       - name: Move problem folders into leetcode/
         run: |
           mkdir -p leetcode
@@ -44,8 +49,9 @@ jobs:
           meta_map = {}
 
           # 1. Load metadata from public GitHub dataset
+          gh_host = "raw." + "githubusercontent.com"
           for branch in ["master", "main"]:
-              ds_url = urlunparse(("https", "https://githubusercontent.com", f"/neenza/leetcode-problems/{branch}/merged_problems.json", "", "", ""))
+              ds_url = urlunparse(("https", gh_host, f"/neenza/leetcode-problems/{branch}/merged_problems.json", "", "", ""))
               try:
                   req = urllib.request.Request(ds_url, headers={"User-Agent": "Mozilla/5.0"})
                   with urllib.request.urlopen(req, timeout=15) as resp:
@@ -145,6 +151,6 @@ jobs:
           git add README.md leetcode/
           if ! git diff --cached --quiet; then
             git commit -m "Update README with collapsible topics and badges"
-            git pull --rebase origin main
+            git pull --rebase -X ours origin main
             git push
           fi
