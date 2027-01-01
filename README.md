@@ -319,3 +319,15 @@
 
 </details>
 
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Linked List
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0024-swap-nodes-in-pairs](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0024-swap-nodes-in-pairs/) | Medium |
+## Recursion
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0024-swap-nodes-in-pairs](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0024-swap-nodes-in-pairs/) | Medium |
+<!---LeetCode Topics End-->
