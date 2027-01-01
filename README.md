@@ -1,6 +1,6 @@
 # LeetCode Solutions
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-50-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-19-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-30-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-1-ff375f?style=for-the-badge)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-51-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-30-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-1-ff375f?style=for-the-badge)
 
 ## Problems by Topic
 
@@ -176,11 +176,12 @@
 </details>
 
 <details>
-<summary><b>Math (1)</b></summary>
+<summary><b>Math (2)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
 | [0202-happy-number](./leetcode/0202-happy-number) | Easy |
+| [2235-add-two-integers](./leetcode/2235-add-two-integers) | Easy |
 
 </details>
 
@@ -367,11 +368,3 @@
 
 </details>
 
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2235-add-two-integers](https://github.com/Rushikesh099/leetcode-solutions/tree/main/2235-add-two-integers/) | Easy |
-<!---LeetCode Topics End-->
