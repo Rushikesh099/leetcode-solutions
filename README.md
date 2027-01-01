@@ -1,6 +1,6 @@
 # LeetCode Solutions
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-52-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-31-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-1-ff375f?style=for-the-badge)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-53-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-31-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-2-ff375f?style=for-the-badge)
 
 ## Problems by Topic
 
@@ -142,11 +142,12 @@
 </details>
 
 <details>
-<summary><b>Linked List (6)</b></summary>
+<summary><b>Linked List (7)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
 | [0024-swap-nodes-in-pairs](./leetcode/0024-swap-nodes-in-pairs) | Medium |
+| [0025-reverse-nodes-in-k-group](./leetcode/0025-reverse-nodes-in-k-group) | Hard |
 | [0092-reverse-linked-list-ii](./leetcode/0092-reverse-linked-list-ii) | Medium |
 | [0141-linked-list-cycle](./leetcode/0141-linked-list-cycle) | Easy |
 | [0142-linked-list-cycle-ii](./leetcode/0142-linked-list-cycle-ii) | Medium |
@@ -211,11 +212,12 @@
 </details>
 
 <details>
-<summary><b>Recursion (2)</b></summary>
+<summary><b>Recursion (3)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
 | [0024-swap-nodes-in-pairs](./leetcode/0024-swap-nodes-in-pairs) | Medium |
+| [0025-reverse-nodes-in-k-group](./leetcode/0025-reverse-nodes-in-k-group) | Hard |
 | [0206-reverse-linked-list](./leetcode/0206-reverse-linked-list) | Easy |
 
 </details>
@@ -321,15 +323,3 @@
 
 </details>
 
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Linked List
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0025-reverse-nodes-in-k-group](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0025-reverse-nodes-in-k-group/) | Hard |
-## Recursion
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0025-reverse-nodes-in-k-group](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0025-reverse-nodes-in-k-group/) | Hard |
-<!---LeetCode Topics End-->
