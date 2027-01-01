@@ -64,24 +64,6 @@
 </details>
 
 <details>
-<summary><b>Bracket Sequences (1)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [0020-valid-parentheses](./leetcode/0020-valid-parentheses) | Easy |
-
-</details>
-
-<details>
-<summary><b>Bubble Sort (1)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [0075-sort-colors](./leetcode/0075-sort-colors) | Medium |
-
-</details>
-
-<details>
 <summary><b>Counting (3)</b></summary>
 
 | Problem Name | Difficulty |
@@ -111,18 +93,6 @@
 | [0152-maximum-product-subarray](./leetcode/0152-maximum-product-subarray) | Medium |
 | [0954-maximum-sum-circular-subarray](./leetcode/0954-maximum-sum-circular-subarray) | Medium |
 | [1849-maximum-absolute-sum-of-any-subarray](./leetcode/1849-maximum-absolute-sum-of-any-subarray) | Medium |
-
-</details>
-
-<details>
-<summary><b>Floyd's Cycle Finding Algorithm (4)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [0141-linked-list-cycle](./leetcode/0141-linked-list-cycle) | Easy |
-| [0142-linked-list-cycle-ii](./leetcode/0142-linked-list-cycle-ii) | Medium |
-| [0202-happy-number](./leetcode/0202-happy-number) | Easy |
-| [0287-find-the-duplicate-number](./leetcode/0287-find-the-duplicate-number) | Medium |
 
 </details>
 
@@ -159,6 +129,15 @@
 | [0966-binary-subarrays-with-sum](./leetcode/0966-binary-subarrays-with-sum) | Medium |
 | [1016-subarray-sums-divisible-by-k](./leetcode/1016-subarray-sums-divisible-by-k) | Medium |
 | [1297-maximum-number-of-balloons](./leetcode/1297-maximum-number-of-balloons) | Easy |
+
+</details>
+
+<details>
+<summary><b>Line Sweep (1)</b></summary>
+
+| Problem Name | Difficulty |
+| :--- | :--- |
+| [1028-interval-list-intersections](./leetcode/1028-interval-list-intersections) | Medium |
 
 </details>
 
@@ -205,15 +184,6 @@
 </details>
 
 <details>
-<summary><b>Pigeonhole Principle (1)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [0287-find-the-duplicate-number](./leetcode/0287-find-the-duplicate-number) | Medium |
-
-</details>
-
-<details>
 <summary><b>Prefix Sum (8)</b></summary>
 
 | Problem Name | Difficulty |
@@ -236,16 +206,6 @@
 | :--- | :--- |
 | [0387-first-unique-character-in-a-string](./leetcode/0387-first-unique-character-in-a-string) | Easy |
 | [0954-maximum-sum-circular-subarray](./leetcode/0954-maximum-sum-circular-subarray) | Medium |
-
-</details>
-
-<details>
-<summary><b>Quicksort (2)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [0056-merge-intervals](./leetcode/0056-merge-intervals) | Medium |
-| [0075-sort-colors](./leetcode/0075-sort-colors) | Medium |
 
 </details>
 
@@ -335,15 +295,6 @@
 </details>
 
 <details>
-<summary><b>Sweep Line (1)</b></summary>
-
-| Problem Name | Difficulty |
-| :--- | :--- |
-| [1028-interval-list-intersections](./leetcode/1028-interval-list-intersections) | Medium |
-
-</details>
-
-<details>
 <summary><b>Two Pointers (17)</b></summary>
 
 | Problem Name | Difficulty |
@@ -368,11 +319,3 @@
 
 </details>
 
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2235-add-two-integers](https://github.com/Rushikesh099/leetcode-solutions/tree/main/2235-add-two-integers/) | Easy |
-<!---LeetCode Topics End-->
