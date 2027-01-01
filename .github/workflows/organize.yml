@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: organize-leetcode
+  cancel-in-progress: false
+
 jobs:
   move-and-update:
     runs-on: ubuntu-latest
@@ -139,5 +143,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add README.md leetcode/
-          git diff --cached --quiet || git commit -m "Update README with collapsible topics and badges"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update README with collapsible topics and badges"
+            git pull --rebase origin main
+            git push
+          fi
