@@ -1,6 +1,6 @@
 # LeetCode Solutions
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-54-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-32-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-2-ff375f?style=for-the-badge)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-55-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-21-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-32-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-2-ff375f?style=for-the-badge)
 
 ## Problems by Topic
 
@@ -107,7 +107,7 @@
 </details>
 
 <details>
-<summary><b>Hash Table (18)</b></summary>
+<summary><b>Hash Table (19)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
@@ -129,6 +129,7 @@
 | [0966-binary-subarrays-with-sum](./leetcode/0966-binary-subarrays-with-sum) | Medium |
 | [1016-subarray-sums-divisible-by-k](./leetcode/1016-subarray-sums-divisible-by-k) | Medium |
 | [1297-maximum-number-of-balloons](./leetcode/1297-maximum-number-of-balloons) | Easy |
+| [1796-second-largest-digit-in-a-string](./leetcode/1796-second-largest-digit-in-a-string) | Easy |
 
 </details>
 
@@ -278,7 +279,7 @@
 </details>
 
 <details>
-<summary><b>String (14)</b></summary>
+<summary><b>String (15)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
@@ -296,6 +297,7 @@
 | [1128-remove-all-adjacent-duplicates-in-string](./leetcode/1128-remove-all-adjacent-duplicates-in-string) | Easy |
 | [1297-maximum-number-of-balloons](./leetcode/1297-maximum-number-of-balloons) | Easy |
 | [1320-remove-all-adjacent-duplicates-in-string-ii](./leetcode/1320-remove-all-adjacent-duplicates-in-string-ii) | Medium |
+| [1796-second-largest-digit-in-a-string](./leetcode/1796-second-largest-digit-in-a-string) | Easy |
 
 </details>
 
@@ -325,15 +327,3 @@
 
 </details>
 
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Hash Table
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1796-second-largest-digit-in-a-string](https://github.com/Rushikesh099/leetcode-solutions/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
-## String
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1796-second-largest-digit-in-a-string](https://github.com/Rushikesh099/leetcode-solutions/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
-<!---LeetCode Topics End-->
