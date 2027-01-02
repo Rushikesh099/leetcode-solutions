@@ -323,3 +323,15 @@
 
 </details>
 
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Linked List
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0061-rotate-list](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0061-rotate-list/) | Medium |
+## Two Pointers
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0061-rotate-list](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0061-rotate-list/) | Medium |
+<!---LeetCode Topics End-->
