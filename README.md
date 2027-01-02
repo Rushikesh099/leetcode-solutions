@@ -1,6 +1,6 @@
 # LeetCode Solutions
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-53-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-31-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-2-ff375f?style=for-the-badge)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-54-blue?style=for-the-badge) ![Easy](https://img.shields.io/badge/Easy-20-00b8a3?style=for-the-badge) ![Medium](https://img.shields.io/badge/Medium-32-ffc01e?style=for-the-badge) ![Hard](https://img.shields.io/badge/Hard-2-ff375f?style=for-the-badge)
 
 ## Problems by Topic
 
@@ -142,12 +142,13 @@
 </details>
 
 <details>
-<summary><b>Linked List (7)</b></summary>
+<summary><b>Linked List (8)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
 | [0024-swap-nodes-in-pairs](./leetcode/0024-swap-nodes-in-pairs) | Medium |
 | [0025-reverse-nodes-in-k-group](./leetcode/0025-reverse-nodes-in-k-group) | Hard |
+| [0061-rotate-list](./leetcode/0061-rotate-list) | Medium |
 | [0092-reverse-linked-list-ii](./leetcode/0092-reverse-linked-list-ii) | Medium |
 | [0141-linked-list-cycle](./leetcode/0141-linked-list-cycle) | Easy |
 | [0142-linked-list-cycle-ii](./leetcode/0142-linked-list-cycle-ii) | Medium |
@@ -299,7 +300,7 @@
 </details>
 
 <details>
-<summary><b>Two Pointers (17)</b></summary>
+<summary><b>Two Pointers (18)</b></summary>
 
 | Problem Name | Difficulty |
 | :--- | :--- |
@@ -308,6 +309,7 @@
 | [0016-3sum-closest](./leetcode/0016-3sum-closest) | Medium |
 | [0018-4sum](./leetcode/0018-4sum) | Medium |
 | [0026-remove-duplicates-from-sorted-array](./leetcode/0026-remove-duplicates-from-sorted-array) | Easy |
+| [0061-rotate-list](./leetcode/0061-rotate-list) | Medium |
 | [0075-sort-colors](./leetcode/0075-sort-colors) | Medium |
 | [0125-valid-palindrome](./leetcode/0125-valid-palindrome) | Easy |
 | [0141-linked-list-cycle](./leetcode/0141-linked-list-cycle) | Easy |
@@ -323,15 +325,3 @@
 
 </details>
 
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Linked List
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0061-rotate-list](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0061-rotate-list/) | Medium |
-## Two Pointers
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0061-rotate-list](https://github.com/Rushikesh099/leetcode-solutions/tree/main/0061-rotate-list/) | Medium |
-<!---LeetCode Topics End-->
